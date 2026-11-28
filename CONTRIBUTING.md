@@ -107,3 +107,26 @@ experiment/css-houdini
 fix/example-card-hover-timing
 hotfix/broken-build-output
 ```
+
+# Release Pipeline
+
+On every push to `main`, GitHub Actions runs:
+
+1. Install dependencies and run `pnpm lint` + `pnpm build` — the pipeline
+   stops here if either fails.
+2. `changeset version` — if there are pending files in `.changeset/`,
+   this bumps `package.json` and updates `CHANGELOG.md` (see
+   `VERSIONING.md`). If there's nothing pending, this step is a no-op.
+3. `changeset publish` — publishes the new version to npm, only if the
+   version actually changed.
+4. `build-storybook` — builds the static Storybook site.
+5. Deploy that static site to **GitHub Pages**, publishing it at
+   `https://<github-username>.github.io/partelier/`.
+
+GitHub Pages was chosen over Netlify/Vercel/Chromatic because it needs no
+extra account or service — the repo is already on GitHub — and it fully
+covers the goal of letting anyone view the components live without
+installing anything. Chromatic (visual regression testing: screenshot
+diffs between versions) remains a natural upgrade path later if needed;
+swapping the deploy step for it does not require changing anything else
+in the pipeline.
