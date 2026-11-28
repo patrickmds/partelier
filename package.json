@@ -1,0 +1,20 @@
+{
+  "name": "partelier",
+  "version": "0.0.1",
+  "description": "Laboratório de componentes React artísticos — oficina do Patrick.",
+  "license": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+  "author": "Patrick",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {}
+}
