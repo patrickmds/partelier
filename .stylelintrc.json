@@ -1,10 +1,108 @@
 {
-  "extends": ["stylelint-config-standard", "stylelint-config-css-modules"],
-  "plugins": ["stylelint-prettier"],
+  "extends": ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
+  "customSyntax": "postcss-scss",
+  "plugins": ["stylelint-prettier", "stylelint-order"],
   "rules": {
     "prettier/prettier": true,
     "selector-class-pattern": null,
-    "custom-property-pattern": null
+    "custom-property-pattern": null,
+    "order/properties-order": [
+      [
+        {
+          "groupName": "positioning",
+          "properties": [
+            "position",
+            "top",
+            "right",
+            "bottom",
+            "left",
+            "z-index"
+          ]
+        },
+        {
+          "groupName": "box model",
+          "properties": [
+            "display",
+            "flex",
+            "flex-grow",
+            "flex-shrink",
+            "flex-basis",
+            "flex-direction",
+            "flex-wrap",
+            "align-items",
+            "align-content",
+            "justify-content",
+            "justify-items",
+            "gap",
+            "grid",
+            "grid-template-columns",
+            "grid-template-rows",
+            "grid-column",
+            "grid-row",
+            "width",
+            "min-width",
+            "max-width",
+            "height",
+            "min-height",
+            "max-height",
+            "margin",
+            "margin-top",
+            "margin-right",
+            "margin-bottom",
+            "margin-left",
+            "padding",
+            "padding-top",
+            "padding-right",
+            "padding-bottom",
+            "padding-left"
+          ]
+        },
+        {
+          "groupName": "border",
+          "properties": [
+            "border",
+            "border-width",
+            "border-style",
+            "border-color",
+            "border-radius",
+            "outline"
+          ]
+        },
+        {
+          "groupName": "visual",
+          "properties": [
+            "background",
+            "background-color",
+            "background-image",
+            "box-shadow",
+            "opacity",
+            "filter"
+          ]
+        },
+        {
+          "groupName": "typography",
+          "properties": [
+            "font",
+            "font-family",
+            "font-size",
+            "font-weight",
+            "line-height",
+            "text-align",
+            "text-decoration",
+            "text-transform",
+            "letter-spacing",
+            "color"
+          ]
+        },
+        {
+          "groupName": "misc",
+          "properties": ["cursor", "pointer-events", "transition", "animation"]
+        }
+      ],
+      {
+        "unspecified": "bottom"
+      }
+    ]
   },
   "ignoreFiles": [
     "dist/**",
