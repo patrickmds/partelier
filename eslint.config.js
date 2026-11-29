@@ -1,9 +1,9 @@
 import js from '@eslint/js'
-import tseslint from 'typescript-eslint'
+import prettierConfig from 'eslint-config-prettier'
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import storybook from 'eslint-plugin-storybook'
-import prettierConfig from 'eslint-config-prettier'
+import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   { ignores: ['dist', 'storybook-static', 'node_modules', 'src/stories'] },
