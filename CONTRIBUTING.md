@@ -130,3 +130,50 @@ installing anything. Chromatic (visual regression testing: screenshot
 diffs between versions) remains a natural upgrade path later if needed;
 swapping the deploy step for it does not require changing anything else
 in the pipeline.
+
+# CSS Property Order
+
+CSS/SCSS declarations are ordered **outside-in**: properties that affect
+whether and where an element participates in layout come first, then its
+box shape, then its edges, then its visual fill, then its content styling.
+This mirrors how the browser actually builds the box, which makes rules
+easier to scan — you read position, then shape, then skin, then content,
+top to bottom.
+
+The groups, in order:
+
+1. **Positioning** — `position`, `top`/`right`/`bottom`/`left`, `z-index`
+2. **Box model** — `display`, `flex-*`, `grid-*`, `align-*`, `justify-*`,
+   `gap`, `width`/`height` (+ `min-`/`max-`), `margin-*`, `padding-*`
+3. **Border** — `border*`, `border-radius`, `outline`
+4. **Visual** — `background*`, `box-shadow`, `opacity`, `filter`
+5. **Typography** — `font*`, `line-height`, `text-*`, `letter-spacing`,
+   `color`
+6. **Misc** — `cursor`, `pointer-events`, `transition`, `animation`
+
+Example:
+```scss
+.hat {
+  position: relative; // 1. positioning
+  display: flex; // 2. box model
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+  height: calc(var(--size) * 0.3);
+  padding-top: calc(var(--size) * 0.02);
+  border-radius: 4px; // 3. border
+  background: $santa-red; // 4. visual
+  color: white; // 5. typography
+  transition: transform 0.2s; // 6. misc
+}
+```
+
+**This is enforced automatically, not just a style guide to remember.**
+Stylelint (via the `stylelint-order` plugin) checks and can auto-fix the
+order:
+```
+pnpm lint:fix
+```
+It also runs automatically on every commit through the pre-commit hook
+(Husky + lint-staged), so files are re-ordered on save/commit without
+needing to think about it while writing styles.

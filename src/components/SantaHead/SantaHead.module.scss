@@ -1,5 +1,12 @@
 .santaHead {
-  width: 200px;
-  height: 200px;
-  background: red;
+  display: flex;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+
+  background-image: repeating-linear-gradient(
+    30deg,
+    darkgreen 0 10%,
+    grey 10% 20%
+  );
 }

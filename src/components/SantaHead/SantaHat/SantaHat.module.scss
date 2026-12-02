@@ -1,0 +1,39 @@
+@use '../tokens' as *;
+
+.hat {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+  height: calc(var(--size) * 0.3);
+  padding-top: calc(var(--size) * 0.02);
+
+  .pompom {
+    background: $santa-white;
+  }
+
+  .coneFront {
+    width: 80%;
+    height: calc(var(--size) * 0.2);
+
+    background: $santa-red;
+
+    border-top-left-radius: 30px;
+    overflow: hidden;
+  }
+
+  .coneBack {
+    background: $santa-red-dark;
+  }
+
+  .fur {
+    width: 100%;
+    height: calc(var(--size) * 0.08);
+
+    border-radius: calc(var(--size) * 0.01);
+
+    background: $santa-off-white;
+  }
+}

@@ -6,10 +6,13 @@
     "prettier/prettier": true,
     "selector-class-pattern": null,
     "custom-property-pattern": null,
+    "declaration-empty-line-before": null,
     "order/properties-order": [
       [
         {
           "groupName": "positioning",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": [
             "position",
             "top",
@@ -21,6 +24,8 @@
         },
         {
           "groupName": "box model",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": [
             "display",
             "flex",
@@ -59,6 +64,8 @@
         },
         {
           "groupName": "border",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": [
             "border",
             "border-width",
@@ -70,6 +77,8 @@
         },
         {
           "groupName": "visual",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": [
             "background",
             "background-color",
@@ -81,6 +90,8 @@
         },
         {
           "groupName": "typography",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": [
             "font",
             "font-family",
@@ -96,11 +107,14 @@
         },
         {
           "groupName": "misc",
+          "emptyLineBefore": "always",
+          "noEmptyLineBetween": true,
           "properties": ["cursor", "pointer-events", "transition", "animation"]
         }
       ],
       {
-        "unspecified": "bottom"
+        "unspecified": "bottom",
+        "emptyLineBeforeUnspecified": "always"
       }
     ]
   },

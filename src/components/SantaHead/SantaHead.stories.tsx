@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
 import { SantaHead } from './SantaHead'
 
 const meta: Meta<typeof SantaHead> = {
