@@ -1,4 +1,15 @@
-$santa-red: #d62828;
-$santa-red-dark: #8c1a1a;
+$santa-red: #fe2102;
+$santa-red-dark: #7f1104;
 $santa-white: #fff;
-$santa-off-white: #f4efe6;
+$santa-grey: #cdcdcd;
+$santa-hair: #f3f3f3;
+$santa-skin: #ffd5aa;
+$santa-mouth: #000;
+$backdrop-green: #1e4324;
+$backdrop-grey: #424448;
+$santa-ear: #ff9b42;
+$santa-eye: #2b4646;
+
+@function size($ratio) {
+  @return calc(var(--size) * #{$ratio});
+}

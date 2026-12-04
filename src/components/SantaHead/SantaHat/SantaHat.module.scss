@@ -1,39 +1,71 @@
+@use 'sass:math';
 @use '../tokens' as *;
+
+$layer-back: 0;
+$layer-middle: 5;
+$layer-top: 10;
 
 .hat {
   position: relative;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 80%;
-  height: calc(var(--size) * 0.3);
-  padding-top: calc(var(--size) * 0.02);
+  padding-top: size(0.03);
 
-  .pompom {
-    background: $santa-white;
+  isolation: isolate;
+
+  .fur {
+    position: relative;
+    z-index: $layer-top;
+
+    width: var(--size);
+    height: size(0.25);
+
+    border-radius: size(0.06);
+
+    background: $santa-grey;
   }
 
   .coneFront {
-    width: 80%;
-    height: calc(var(--size) * 0.2);
+    position: relative;
+    z-index: $layer-top;
+
+    width: size(0.8);
+    height: size(0.33);
 
     background: $santa-red;
 
-    border-top-left-radius: 30px;
+    margin-inline: auto;
+
+    border-top-left-radius: 70% 99%;
     overflow: hidden;
   }
 
   .coneBack {
+    position: absolute;
+    top: size(0.05);
+    right: size(-0.05);
+    z-index: $layer-back;
+
+    $cone-back-size: size(0.3);
+    width: $cone-back-size;
+    height: $cone-back-size;
+
+    border-radius: 50%;
+
     background: $santa-red-dark;
   }
+}
 
-  .fur {
-    width: 100%;
-    height: calc(var(--size) * 0.08);
+.pompom {
+  position: absolute;
+  top: size(0.2);
+  right: size(-0.25);
+  z-index: $layer-middle;
 
-    border-radius: calc(var(--size) * 0.01);
+  $cone-back-size: size(0.43);
+  width: $cone-back-size;
+  height: $cone-back-size;
 
-    background: $santa-off-white;
-  }
+  border-radius: 50%;
+
+  background: $santa-white;
 }

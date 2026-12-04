@@ -1,0 +1,12 @@
+@use '../tokens' as *;
+
+.face {
+  width: 40%;
+  height: size(0.2);
+
+  background: $santa-skin;
+
+  .eyes {
+    display: flex;
+  }
+}

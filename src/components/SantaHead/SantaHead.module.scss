@@ -1,12 +1,24 @@
-.santaHead {
+@use './tokens' as *;
+
+.frame {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  width: var(--size);
-  height: var(--size);
+  width: size(3);
+  height: size(4.5);
 
   background-image: repeating-linear-gradient(
     30deg,
-    darkgreen 0 10%,
-    grey 10% 20%
+    $backdrop-green 0 10%,
+    $backdrop-grey 10% 20%
   );
+}
+
+.santaHead {
+  width: var(--size);
+  height: size(3);
+  padding: 0.25rem;
+
+  border: 2px solid white;
 }
